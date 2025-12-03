@@ -1,0 +1,103 @@
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Mini English Learning Game</title>
+    <style>
+        body {
+            font-family: "Comic Sans MS", "Comic Sans", cursive;
+            max-width: 500px;
+            margin: 40px auto;
+            padding: 20px;
+            border-radius: 8px;
+            background: #ff6929;          
+            background: linear-gradient(127deg, rgba(255, 105, 41, 1) 0%, rgba(237, 221, 83, 1) 100%);
+            color: rgb(159, 12, 41);
+        }
+
+        #question {
+            font-size: 20px;
+            margin-bottom: 20px;
+        }
+
+        #feedback {
+            margin-top: 15px;
+            font-weight: bold;
+        }
+        
+        #button {
+            font-family: "Comic Sans MS", "Comic Sans", cursive;
+            padding: 5px;
+            border-radius: 10px;
+            color: rgb(163, 220, 20);
+            background-color: cadetblue;
+        }
+
+        #answerInput{
+            background-color: cadetblue ;
+            color: rgb(163, 220, 20);
+        }
+
+        .correct { color: green; }
+        .wrong { color: red; }
+    </style>
+</head>
+<body>
+
+    <h2>English Learning Game for Nepali people</h2>
+    <div id="question"></div>
+
+    <input type="text" id="answerInput" placeholder="Type your answer..." />
+    <button id="button" onclick="checkAnswer()">Submit</button>
+
+    <div id="feedback"></div>
+
+    <script>
+        // Simple question set
+        const questions = [
+            { prompt: "Translate to English: 'Namaste'", answer: "hello" },
+            { prompt: "Translate to English: 'Dhan'yavāda'", answer: "thank you" },
+            { prompt: "Translate to English: 'Ma timīlā'ī māyā garchu'", answer: "I love you" },
+            { prompt: "Plural of 'child' is:", answer: "children" },
+            { prompt: "Fill in the blank: 'I ___ a book.'", answer: "have" }
+        ];
+
+        let currentIndex = 0;
+
+        function loadQuestion() {
+            const q = questions[currentIndex];
+            document.getElementById("question").textContent = q.prompt;
+            document.getElementById("answerInput").value = "";
+            document.getElementById("feedback").textContent = "";
+        }
+
+        function checkAnswer() {
+            const userAnswer = document.getElementById("answerInput").value.toLowerCase().trim();
+            const correct = questions[currentIndex].answer;
+
+            if (userAnswer === correct) {
+                document.getElementById("feedback").innerHTML =
+                    "<span class='correct'>Correct!</span>";
+
+                // Next question after a short delay
+                setTimeout(() => {
+                    currentIndex++;
+                    if (currentIndex < questions.length) {
+                        loadQuestion();
+                    } else {
+                        document.getElementById("question").textContent = "You're done!";
+                        document.getElementById("answerInput").style.display = "none";
+                    }
+                }, 800);
+
+            } else {
+                document.getElementById("feedback").innerHTML =
+                    "<span class='wrong'>Wrong! Try again.</span>";
+            }
+        }
+
+        // Start the game
+        loadQuestion();
+    </script>
+
+</body>
+</html>
